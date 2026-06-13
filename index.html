@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenho uma pergunta para você...</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- TELA 1: A Pergunta Inicial -->
+    <div id="tela1" class="card">
+        <h1>Oi, tenho uma pergunta... 🫣</h1>
+        <p>  Você aceita namorar comigo?</p>
+        <div class="buttons">
+            <button class="btn-sim" onclick="proximaTela(2)">Sim!</button>
+            <button class="btn-nao" id="btnNao" onmouseover="fuga()" onclick="fuga()">Não</button>
+        </div>
+    </div>
+
+    <!-- TELA 2: A Resposta após o Sim -->
+    <div id="tela2" class="card hidden">
+        <h1>Sério?! 😍❤️</h1>
+        <p>Você acabou de me fazer a pessoa mais feliz do mundo! Prometo te fazer sorrir todos os dias. Tenho um último detalhe para te mostrar...</p>
+        <div class="buttons">
+            <button class="btn-sim" onclick="proximaTela(3)">O que é?</button>
+        </div>
+    </div>
+
+    <!-- TELA 3: Final Fofo -->
+    <div id="tela3" class="card hidden">
+        <h1>Oficialmente Namorados! 👩‍❤️‍👨✨</h1>
+        <p>Prepara o coração, porque nosso próximo encontro vai ser para comemorar em grande estilo! Te amo!</p>
+    </div>
+
+    <script>
+        // Função principal para mudar de tela (Lógica Condicional)
+        function proximaTela(numeroTela) {
+            // Esconde todas as telas
+            document.getElementById('tela1').classList.add('hidden');
+            document.getElementById('tela2').classList.add('hidden');
+            document.getElementById('tela3').classList.add('hidden');
+
+            // Mostra apenas a tela desejada
+            document.getElementById('tela' + numeroTela).classList.remove('hidden');
+        }
+
+        // Função extra: Faz o botão "Não" fugir do mouse ou do toque
+        function fuga() {
+            const btnNao = document.getElementById('btnNao');
+            
+            // Gera posições aleatórias na tela, limitando para o botão não sumir do mapa
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight - 50);
+            
+            // Transforma a posição do botão em absoluta para ele se mover livremente
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
